@@ -1,4 +1,3 @@
-
 name: Build APK
 
 on:
@@ -9,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Install Python
@@ -21,19 +20,26 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y unzip
-          pip install gdown
+          pip install --upgrade gdown
 
-      - name: Download ZIP
+      - name: Download ZIP from Google Drive
         run: |
-          gdown "https://drive.google.com/uc?id=1dU8a0qcL7lfFI8MXkuHmtOYjlVVFgk8i" -O app.zip
+          gdown --fuzzy "https://drive.google.com/file/d/1dU8a0qcL7lfFI8MXkuHmtOYjlVVFgk8i/view" -O app.zip
+          ls -lh app.zip
+          file app.zip
+
+      - name: Test ZIP
+        run: |
+          unzip -t app.zip
 
       - name: Extract ZIP
         run: |
           mkdir -p app
           unzip -q app.zip -d app
 
-      - name: Show files
+      - name: Show extracted files
         run: |
+          echo "Extracted files:"
           find app -maxdepth 3 -type f | head -100
 
       - name: Upload extracted files
